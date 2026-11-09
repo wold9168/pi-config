@@ -1,11 +1,23 @@
 {
-  "lastChangelogVersion": "1.2.0",
+  "lastChangelogVersion": "1.5.0",
   "theme": "light",
   "defaultProvider": "nvidia",
-  "defaultModel": "deepseek-ai/deepseek-v4.1-flash",
+  "defaultModel": "z-ai/glm-5.3-flash",
   "packages": [
     "npm:@bytetrue/pi-web-search",
     "npm:pi-subagents",
-    "npm:pi-sandbox"
+    "git:http://forgejo.rpi.tough/hermes/pi-sandbox.git@main"
+  ],
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.84.0",
+    "{\"source\":\"git:http://forgejo.rpi.tough/hermes/pi-sandbox.git@main\",\"scope\":\"user\"}": "0.2.0"
+  },
+  "defaultThinkingLevel": "high",
+  "enabledModels": [
+    "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+    "nvidia/z-ai/glm-5.3-flash",
+    "nvidia/stepfun-ai/step-5-preview",
+    "nvidia/minimaxai/minimax-m3.1-flash",
+    "nvidia/deepseek-ai/deepseek-v4.1-flash"
   ]
 }

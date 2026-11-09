@@ -3,7 +3,6 @@
   "private": true,
   "dependencies": {
     "@bytetrue/pi-web-search": "^0.6.0",
-    "pi-sandbox": "^0.7.1",
-    "pi-subagents": "^0.78.0"
+    "pi-subagents": "^0.84.0"
   }
 }

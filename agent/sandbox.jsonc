@@ -1,41 +1,18 @@
+// pi-sandbox 配置文件（JSONC：支持注释与尾逗号）。
+// 优先级：本文件 < <cwd>/.pi/sandbox.jsonc < 环境变量 PI_SANDBOX_MODE < --sandbox 启动参数。
 {
-  "enabled": true,
-  "sandboxUserShell": false, // Sandbox commands entered with `!`. Defaults to true
-  "permissionPromptTimeoutSeconds": 600, // Defaults to 10 minutes; 0 waits indefinitely
-  "allowBrowserProcess": true, // If you want to use agent-browser or similar Chrome setup
-  "network": {
-    "allowLocalBinding": true, // ditto
-    "allowAllUnixSockets": true, // ditto
-    "allowUnauthenticatedSocksProxy": true, // Enables Git-over-SSH on macOS
-    "disabled": false, // Set true for direct network access (no proxy/--unshare-net) while keeping filesystem sandboxing
-    "allowSSHAgentSocket": true, // Allow the current SSH agent socket (macOS SSH commit signing)
-    "allowedDomains": [
-      "github.com",
-      "*.github.com"
-    ],
-    "deniedDomains": []
-  },
-  "filesystem": {
-    // For READS:
-    // - ANY read is prompted unless the path is in allowRead or allowWrite
-    // - Granting a prompt adds to allowRead, which overrides denyRead
-    // - denyRead is not a hard-block; it just marks regions as denied by default
-    "denyRead": [
-      "/home"
-    ],
-    "allowRead": [
-      "."
-    ],
-    // For WRITES:
-    // - allowWrite also grants read access to the same paths
-    // - empty ALLOW means no write access at all
-    // - DENY takes precedence and is never prompted
-    "allowWrite": [
-      ".",
-      "/tmp"
-    ],
-    "denyWrite": [
-      ".env"
-    ]
-  }
+	// read-only | workspace-write | danger-full-access（别名 off）
+	"mode": "workspace-write",
+	// workspace-write 下额外可写的目录（必须真实存在且不能是符号链接）
+	"writableExtra": [],
+	// 隔离网络命名空间（--unshare-net）
+	"unshareNet": false,
+	// 隔离 SysV/POSIX IPC（--unshare-ipc）
+	"unshareIpc": true,
+	// 手动指定 bwrap 路径；留空则按 PATH 查找（也可用环境变量 PI_SANDBOX_BWRAP）
+	"backendPath": "",
+	// 找不到可用沙箱后端时：block（拒绝执行，默认）| passthrough（放行但显著警告）
+	"onUnavailable": "block",
+	// 是否把用户自己的 `!` 命令也关进沙箱
+	"sandboxUserBash": false
 }
