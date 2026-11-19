@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "engines": [
+    {
+      "engine": "llama-swap",
+      "enabled": false,
+      "host": "127.0.0.1",
+      "port": 8080,
+      "name": "llama-swap"
+    },
+    {
+      "engine": "llama-server",
+      "enabled": false,
+      "host": "127.0.0.1",
+      "port": 8080,
+      "name": "llama-server"
+    },
+    {
+      "engine": "strata",
+      "enabled": false,
+      "host": "127.0.0.1",
+      "port": 8080,
+      "name": "strata"
+    },
+    {
+      "engine": "ollama",
+      "enabled": false,
+      "host": "127.0.0.1",
+      "port": 11434,
+      "name": "ollama"
+    },
+    {
+      "engine": "vllm",
+      "enabled": false,
+      "host": "127.0.0.1",
+      "port": 8000,
+      "name": "vllm"
+    },
+    {
+      "engine": "sglang",
+      "enabled": false,
+      "host": "127.0.0.1",
+      "port": 30000,
+      "name": "sglang"
+    },
+    {
+      "engine": "openai",
+      "enabled": false,
+      "host": "127.0.0.1",
+      "port": 8000,
+      "name": "openai"
+    },
+    {
+      "engine": "strata",
+      "enabled": true,
+      "host": "127.0.0.1",
+      "port": 47831,
+      "name": "toughc-strata"
+    }
+  ],
+  "discovery": {
+    "timeoutMs": 2000
+  },
+  "summaryLevel": "current",
+  "statusLine": true,
+  "models": {
+    "toughc-strata/gyro-gyro-m": {
+      "contextWindow": 272144,
+      "thinkingType": {
+        "kind": "levels",
+        "levels": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    }
+  }
+}
