@@ -1,3 +1,9 @@
 [submodule "agent/skills/git-commit-helper"]
 	path = agent/skills/git-commit-helper
 	url = https://github.com/wold9168/git-commit-helper
+[submodule "agent/skills/just.skill"]
+	path = agent/skills/just.skill
+	url = https://github.com/wold9168/just.skill
+[submodule "agent/skills/lings-forge.skill"]
+	path = agent/skills/lings-forge.skill
+	url = https://github.com/wold9168/lings-forge.skill.git
