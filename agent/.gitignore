@@ -27,7 +27,8 @@ auth.json
 .pi/
 sessions/
 bin/
-
+## pi-subagents
+missions/
 
 pi-crash.log
 pi-debug.log
